@@ -33,10 +33,10 @@ controlled image perturbations.
 - **Datasets** (AffectNet, RAF-DB, FER2013, ExpW). Their licences do not permit
   redistribution. Obtain them from the original providers; `docs/REPRODUCE.md` lists the
   expected splits and record counts.
-- **Model checkpoints, logits, embeddings and per-image qCV matrices.** These are derived
-  from licensed images and are large. Checkpoint SHA-256 hashes are recorded in the
-  configuration manifest and protocol files so that independently trained checkpoints can be
-  identified.
+- **Logits, embeddings and per-image qCV matrices** (per-image data derived from licensed images).
+- **Trained checkpoints** (41 files, 7.1 GB) will be deposited in a public archive with a DOI.
+  Their SHA-256 hashes are already listed in `docs/CHECKPOINT_SHA256.csv`; all 41 match the
+  hashes written in the original run records, so a deposited file can be checked against them.
 - **Third-party model code** (POSTER++, FERMam, D3FER). Use the authors' original
   repositories; our extractors load their checkpoints without modification.
 
