@@ -22,7 +22,7 @@ s3 = pd.read_csv(B+'D3/SEVERITY_SUMMARY_D3_V1.csv'); s3 = s3[s3.endpoint=='ALL']
 cells = pd.read_csv(B+'D1/CELL_RESULTS_D1_V1.csv')
 cells = cells[cells.endpoint=='ALL'].rename(columns={'delta_LL':'dLL'})[['seed','config','target','dLL']]
 assert len(cells)==75
-plt.rcParams.update({'font.family':'serif','font.size':7.5,'axes.edgecolor':GREY,'axes.labelcolor':INK,
+plt.rcParams.update({'font.family':'serif','pdf.fonttype':42,'font.size':7.5,'axes.edgecolor':GREY,'axes.labelcolor':INK,
     'xtick.color':GREY,'ytick.color':GREY,'axes.linewidth':0.6,'xtick.major.width':0.6,'ytick.major.width':0.6})
 fig, ax = plt.subplots(1, 3, figsize=(7.16, 2.35), gridspec_kw={'width_ratios':[1.25,1,1.1]})
 for a in ax:
