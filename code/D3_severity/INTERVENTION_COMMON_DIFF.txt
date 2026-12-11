@@ -1,0 +1,19 @@
+96a97,107
+> # =============================================================================
+> # PAPER A D3 (severity sensitivity): the ONLY change from the frozen copy.
+> # Severity is taken from FER_D3_SEVERITY (1, 2 or 3; required). Severity
+> # values are the locked CONDITIONS in corruption_ops_locked.py. Severity 2
+> # reproduces the frozen primary bank and is used only as an equivalence gate.
+> # =============================================================================
+> _D3_SEVERITY_RAW = os.environ.get("FER_D3_SEVERITY")
+> if _D3_SEVERITY_RAW not in {"1", "2", "3"}:
+>     raise RuntimeError("D3 copy requires FER_D3_SEVERITY in {1,2,3}.")
+> _D3_SEVERITY = int(_D3_SEVERITY_RAW)
+> 
+109c120
+<         severity == 2
+---
+>         severity == _D3_SEVERITY
+680a692,693
+> 
+>     metadata["d3_severity"] = _D3_SEVERITY

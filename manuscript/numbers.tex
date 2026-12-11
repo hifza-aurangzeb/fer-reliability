@@ -1,0 +1,759 @@
+% NUMBERS.TEX -- AUTHORITATIVE MANUSCRIPT NUMERICAL LAYER, UPDATED 2026-09-10
+
+% Four-model empirical study:
+%
+%   ResNet-18  -- conventional CNN reference
+%   POSTER++   -- landmark-guided attention-based FER
+%   FERMam     -- convolutional state-space / Mamba-based FER
+%   D3FER      -- robustness-oriented FER
+
+% The manuscript integrates all four systems into one controlled empirical
+% study of FER reliability under distribution shift.
+
+% All three-seed summaries use mean +/- sample standard deviation (ddof=1)
+% unless explicitly stated otherwise.
+
+% Numerical claims must be traceable to verified experimental artifacts.
+% Route-level p-values are not reported where only three seeds are available.
+
+% Direct reproduction: POSTER++
+\newcommand{\PosterANSevenAcc}{66.982}
+\newcommand{\PosterANSevenAccSD}{0.044}
+\newcommand{\PosterANSevenMF}{66.846}
+\newcommand{\PosterANSevenMFSD}{0.026}
+\newcommand{\PosterANEightAcc}{62.902}
+\newcommand{\PosterANEightAccSD}{0.077}
+\newcommand{\PosterANEightMF}{62.885}
+\newcommand{\PosterANEightMFSD}{0.123}
+\newcommand{\PosterRAFAcc}{91.515}
+\newcommand{\PosterRAFAccSD}{0.296}
+\newcommand{\PosterRAFMF}{86.530}
+\newcommand{\PosterRAFMFSD}{0.200}
+\newcommand{\PosterFERAcc}{75.276}
+\newcommand{\PosterFERAccSD}{0.370}
+\newcommand{\PosterFERMF}{74.241}
+\newcommand{\PosterFERMFSD}{0.599}
+\newcommand{\PosterExpWAcc}{73.534}
+\newcommand{\PosterExpWAccSD}{0.180}
+\newcommand{\PosterExpWMF}{48.247}
+\newcommand{\PosterExpWMFSD}{1.610}
+
+% Direct reproduction: FERMam
+\newcommand{\FerMamANSevenAcc}{59.891}
+\newcommand{\FerMamANSevenAccSD}{0.379}
+\newcommand{\FerMamANSevenMF}{59.025}
+\newcommand{\FerMamANSevenMFSD}{0.177}
+\newcommand{\FerMamANEightAcc}{53.277}
+\newcommand{\FerMamANEightAccSD}{0.451}
+\newcommand{\FerMamANEightMF}{50.533}
+\newcommand{\FerMamANEightMFSD}{0.783}
+\newcommand{\FerMamRAFAcc}{91.058}
+\newcommand{\FerMamRAFAccSD}{0.082}
+\newcommand{\FerMamRAFMF}{85.876}
+\newcommand{\FerMamRAFMFSD}{0.152}
+\newcommand{\FerMamFERAcc}{74.784}
+\newcommand{\FerMamFERAccSD}{0.255}
+\newcommand{\FerMamFERMF}{73.347}
+\newcommand{\FerMamFERMFSD}{0.508}
+\newcommand{\FerMamExpWAcc}{73.564}
+\newcommand{\FerMamExpWAccSD}{0.206}
+\newcommand{\FerMamExpWMF}{48.119}
+\newcommand{\FerMamExpWMFSD}{0.353}
+
+% Direct reproduction: D3FER
+\newcommand{\DthreeANSevenAcc}{65.216}
+\newcommand{\DthreeANSevenAccSD}{0.076}
+\newcommand{\DthreeANSevenMF}{65.102}
+\newcommand{\DthreeANSevenMFSD}{0.053}
+\newcommand{\DthreeANEightAcc}{61.416}
+\newcommand{\DthreeANEightAccSD}{0.275}
+\newcommand{\DthreeANEightMF}{61.375}
+\newcommand{\DthreeANEightMFSD}{0.243}
+\newcommand{\DthreeRAFAcc}{89.309}
+\newcommand{\DthreeRAFAccSD}{0.293}
+\newcommand{\DthreeRAFMF}{82.695}
+\newcommand{\DthreeRAFMFSD}{0.618}
+\newcommand{\DthreeFERAcc}{71.784}
+\newcommand{\DthreeFERAccSD}{0.085}
+\newcommand{\DthreeFERMF}{68.807}
+\newcommand{\DthreeFERMFSD}{0.507}
+\newcommand{\DthreeExpWAcc}{72.350}
+\newcommand{\DthreeExpWAccSD}{0.285}
+\newcommand{\DthreeExpWMF}{47.326}
+\newcommand{\DthreeExpWMFSD}{0.663}
+
+% Cross-domain Step 4a global structure
+\newcommand{\CrossSeedCells}{72}
+\newcommand{\CrossRoutes}{18}
+\newcommand{\TransferAccLossMin}{9.750}
+\newcommand{\TransferAccLossMax}{29.179}
+\newcommand{\TransferMFLossMin}{5.014}
+\newcommand{\TransferMFLossMax}{33.623}
+
+% Final three-seed classwise cross-domain summary
+\newcommand{\NeutralCrossFOne}{55.377}
+\newcommand{\NeutralFOneLoss}{19.285}
+\newcommand{\HappyCrossFOne}{74.314}
+\newcommand{\HappyFOneLoss}{13.939}
+\newcommand{\HappyFOneRange}{48.262}
+\newcommand{\SadCrossFOne}{49.731}
+\newcommand{\SadFOneLoss}{14.116}
+\newcommand{\SurpriseCrossFOne}{48.816}
+\newcommand{\SurpriseFOneLoss}{24.470}
+\newcommand{\SurpriseFearShift}{12.638}
+\newcommand{\FearCrossRecall}{29.050}
+\newcommand{\FearCrossFOne}{23.247}
+\newcommand{\FearFOneLoss}{19.059}
+\newcommand{\FearRecallRange}{71.142}
+\newcommand{\DisgustCrossRecall}{27.526}
+\newcommand{\DisgustCrossFOne}{24.637}
+\newcommand{\DisgustFOneLoss}{22.196}
+\newcommand{\DisgustAngryShift}{11.213}
+\newcommand{\AngryCrossFOne}{41.466}
+\newcommand{\AngryFOneLoss}{22.889}
+
+% Cross-domain calibration and selective risk
+\newcommand{\CalRoutes}{18}
+\newcommand{\CalNLLWorseRoutes}{18}
+\newcommand{\CalBrierWorseRoutes}{18}
+\newcommand{\CalECELowerDespiteProperWorse}{4}
+\newcommand{\SelAURCWorseRoutes}{18}
+\newcommand{\SelEAURCWorseRoutes}{18}
+\newcommand{\SelRiskFiftyWorseRoutes}{18}
+\newcommand{\SelRiskEightyWorseRoutes}{18}
+\newcommand{\SelRiskNinetyWorseRoutes}{18}
+
+% CCDEA representative configuration-level domain BAcc
+\newcommand{\CCDEADthreeA}{0.78323}
+\newcommand{\CCDEADthreeR}{0.77271}
+\newcommand{\CCDEAFerMamA}{0.80278}
+\newcommand{\CCDEAFerMamR}{0.76708}
+\newcommand{\CCDEAPosterA}{0.92369}
+\newcommand{\CCDEAPosterR}{0.88206}
+
+% Audit A
+\newcommand{\AuditADeltaMF}{-0.74}
+\newcommand{\AuditADeltaBAcc}{-0.40}
+\newcommand{\AuditADeltaAcc}{-2.29}
+
+% Stage 2 incremental pair-risk utility
+\newcommand{\StageTwoDeltaLLAll}{-0.00363848}
+\newcommand{\StageTwoDeltaLLAllLo}{-0.004979}
+\newcommand{\StageTwoDeltaLLAllHi}{-0.002298}
+\newcommand{\StageTwoDeltaLLLow}{-0.00946896}
+\newcommand{\StageTwoDeltaLLLowLo}{-0.013051}
+\newcommand{\StageTwoDeltaLLLowHi}{-0.005887}
+\newcommand{\StageTwoBeneficialCells}{12/15}
+
+% Step 4b global-invariance control
+\newcommand{\StepFourBAllEffect}{-0.003359}
+\newcommand{\StepFourBAllCILow}{-0.004682}
+\newcommand{\StepFourBAllCIHigh}{-0.002036}
+\newcommand{\StepFourBAllNegativeConfigs}{5}
+\newcommand{\StepFourBLowEffect}{-0.008800}
+\newcommand{\StepFourBLowCILow}{-0.012546}
+\newcommand{\StepFourBLowCIHigh}{-0.005054}
+\newcommand{\StepFourBLowNegativeConfigs}{5}
+
+% Stage 2E composition
+\newcommand{\StageTwoAdmissiblePairs}{257/315}
+\newcommand{\StageTwoCompleteTargets}{0/15}
+\newcommand{\StageTwoComposableConfigs}{0/5}
+
+% G6 / G7 actionability
+\newcommand{\GsixMFNoise}{0.9981730771}
+\newcommand{\GsixBAccNoise}{0.8961521005}
+\newcommand{\GsevenDeltaMF}{-0.038934}
+\newcommand{\GsevenDeltaMFLo}{-0.098285}
+\newcommand{\GsevenDeltaMFHi}{+0.020418}
+\newcommand{\GsevenDeltaBAcc}{-0.058359}
+\newcommand{\GsevenDeltaBAccLo}{-0.139822}
+\newcommand{\GsevenDeltaBAccHi}{+0.023104}
+
+% Prospective representation-control probes
+\newcommand{\BTCLMExcessDelta}{-0.00007488}
+\newcommand{\BTCLViolationDelta}{-0.003270}
+\newcommand{\BTCLMFDelta}{-0.039005}
+\newcommand{\BTCLBAccDelta}{-0.028629}
+\newcommand{\SRBFSharedCosine}{0.710779}
+\newcommand{\SRBFSharedEffect}{+0.712369}
+\newcommand{\SRBFResidualEffect}{+0.030049}
+\newcommand{\SRBFResidualThreshold}{+0.10}
+\newcommand{\SRBFHeldoutMF}{+0.498417}
+\newcommand{\SRBFHeldoutMFThreshold}{+0.50}
+
+% Geometry trace
+\newcommand{\GeomDistributed}{5/15}
+\newcommand{\GeomCoupled}{5/15}
+\newcommand{\GeomInsufficient}{3/15}
+\newcommand{\GeomAmbiguous}{2/15}
+
+% Dataset overlap audit
+\newcommand{\AuditRows}{414,346}
+\newcommand{\ExactCrossDatasetGroups}{0}
+\newcommand{\NearDuplicatePairs}{1,166}
+\newcommand{\LeakageRiskPairs}{226}
+\newcommand{\LabelConflictPairs}{613}
+
+% FOUR-MODEL STUDY: RESNET-18 CONVENTIONAL CNN REFERENCE% 
+
+% ResNet-18 direct five-dataset evaluation
+
+\newcommand{\RNDirectSeedCells}{15}
+
+% AffectNet-7
+\newcommand{\RNANSevenAcc}{61.666}
+\newcommand{\RNANSevenAccSD}{0.893}
+\newcommand{\RNANSevenMF}{61.422}
+\newcommand{\RNANSevenMFSD}{1.085}
+\newcommand{\RNANSevenBAcc}{61.653}
+\newcommand{\RNANSevenBAccSD}{0.897}
+
+% AffectNet-8
+\newcommand{\RNANEightAcc}{57.309}
+\newcommand{\RNANEightAccSD}{0.959}
+\newcommand{\RNANEightMF}{56.964}
+\newcommand{\RNANEightMFSD}{1.092}
+\newcommand{\RNANEightBAcc}{57.304}
+\newcommand{\RNANEightBAccSD}{0.955}
+
+% RAF-DB
+\newcommand{\RNRAFAcc}{88.625}
+\newcommand{\RNRAFAccSD}{0.630}
+\newcommand{\RNRAFMF}{82.048}
+\newcommand{\RNRAFMFSD}{1.026}
+\newcommand{\RNRAFBAcc}{80.458}
+\newcommand{\RNRAFBAccSD}{0.890}
+
+% FER2013
+\newcommand{\RNFERAcc}{70.772}
+\newcommand{\RNFERAccSD}{0.549}
+\newcommand{\RNFERMF}{70.029}
+\newcommand{\RNFERMFSD}{0.921}
+\newcommand{\RNFERBAcc}{69.765}
+\newcommand{\RNFERBAccSD}{0.693}
+
+% ExpW
+\newcommand{\RNExpWAcc}{70.913}
+\newcommand{\RNExpWAccSD}{0.380}
+\newcommand{\RNExpWMF}{46.909}
+\newcommand{\RNExpWMFSD}{0.790}
+\newcommand{\RNExpWBAcc}{45.448}
+\newcommand{\RNExpWBAccSD}{1.009}
+
+
+% ResNet-18 Step 4a cross-dataset structure
+
+\newcommand{\RNCrossSeedCells}{24}
+\newcommand{\RNMatchedSeedCells}{6}
+\newcommand{\RNTrueCrossSeedCells}{18}
+\newcommand{\RNCrossRoutes}{6}
+
+% Target-referenced transfer penalty ranges
+\newcommand{\RNTransferAccLossMin}{19.485}
+\newcommand{\RNTransferAccLossMax}{23.479}
+\newcommand{\RNTransferMFLossMin}{10.927}
+\newcommand{\RNTransferMFLossMax}{30.279}
+
+% Seed-level universal performance-loss counts
+\newcommand{\RNTransferAccLossSeeds}{18/18}
+\newcommand{\RNTransferMFLossSeeds}{18/18}
+\newcommand{\RNTransferBAccLossSeeds}{18/18}
+
+
+% ResNet-18 Step 4a-8A: target-referenced transfer penalties
+
+% AffectNet-7 -> RAF-DB
+\newcommand{\RNASevenRAFAccLoss}{23.479}
+\newcommand{\RNASevenRAFAccLossSD}{0.957}
+\newcommand{\RNASevenRAFMFLoss}{30.279}
+\newcommand{\RNASevenRAFMFLossSD}{1.140}
+\newcommand{\RNASevenRAFBAccLoss}{22.493}
+\newcommand{\RNASevenRAFBAccLossSD}{1.443}
+
+% AffectNet-7 -> FER2013
+\newcommand{\RNASevenFERAccLoss}{19.485}
+\newcommand{\RNASevenFERAccLossSD}{1.017}
+\newcommand{\RNASevenFERMFLoss}{24.190}
+\newcommand{\RNASevenFERMFLossSD}{0.532}
+\newcommand{\RNASevenFERBAccLoss}{20.670}
+\newcommand{\RNASevenFERBAccLossSD}{1.285}
+
+% AffectNet-7 -> ExpW
+\newcommand{\RNASevenExpWAccLoss}{21.072}
+\newcommand{\RNASevenExpWAccLossSD}{0.615}
+\newcommand{\RNASevenExpWMFLoss}{10.927}
+\newcommand{\RNASevenExpWMFLossSD}{0.705}
+\newcommand{\RNASevenExpWBAccLoss}{2.219}
+\newcommand{\RNASevenExpWBAccLossSD}{0.447}
+
+% RAF-DB -> AffectNet-7
+\newcommand{\RNRAFASevenAccLoss}{22.941}
+\newcommand{\RNRAFASevenAccLossSD}{0.444}
+\newcommand{\RNRAFASevenMFLoss}{24.265}
+\newcommand{\RNRAFASevenMFLossSD}{0.703}
+\newcommand{\RNRAFASevenBAccLoss}{22.921}
+\newcommand{\RNRAFASevenBAccLossSD}{0.447}
+
+% RAF-DB -> FER2013
+\newcommand{\RNRAFFERAccLoss}{20.535}
+\newcommand{\RNRAFFERAccLossSD}{0.459}
+\newcommand{\RNRAFFERMFLoss}{28.482}
+\newcommand{\RNRAFFERMFLossSD}{0.896}
+\newcommand{\RNRAFFERBAccLoss}{25.823}
+\newcommand{\RNRAFFERBAccLossSD}{0.680}
+
+% RAF-DB -> ExpW
+\newcommand{\RNRAFExpWAccLoss}{20.896}
+\newcommand{\RNRAFExpWAccLossSD}{2.991}
+\newcommand{\RNRAFExpWMFLoss}{11.286}
+\newcommand{\RNRAFExpWMFLossSD}{1.787}
+\newcommand{\RNRAFExpWBAccLoss}{6.395}
+\newcommand{\RNRAFExpWBAccLossSD}{1.043}
+
+
+% ResNet-18 Step 4a-8B: emotion-specific transfer
+
+% Neutral
+\newcommand{\RNNeutralCrossRecall}{48.139}
+\newcommand{\RNNeutralCrossFOne}{50.898}
+\newcommand{\RNNeutralRecallLoss}{29.340}
+\newcommand{\RNNeutralFOneLoss}{21.041}
+
+% Happy
+\newcommand{\RNHappyCrossRecall}{70.953}
+\newcommand{\RNHappyCrossFOne}{73.337}
+\newcommand{\RNHappyRecallLoss}{16.395}
+\newcommand{\RNHappyFOneLoss}{13.519}
+
+% Sad
+\newcommand{\RNSadCrossRecall}{52.340}
+\newcommand{\RNSadCrossFOne}{43.650}
+\newcommand{\RNSadRecallLoss}{7.145}
+\newcommand{\RNSadFOneLoss}{17.141}
+
+% Surprise
+\newcommand{\RNSurpriseCrossRecall}{46.323}
+\newcommand{\RNSurpriseCrossFOne}{45.977}
+\newcommand{\RNSurpriseRecallLoss}{22.983}
+\newcommand{\RNSurpriseFOneLoss}{24.640}
+
+% Fear
+\newcommand{\RNFearCrossRecall}{27.011}
+\newcommand{\RNFearCrossFOne}{18.492}
+\newcommand{\RNFearRecallLoss}{11.267}
+\newcommand{\RNFearFOneLoss}{22.490}
+
+% Disgust
+\newcommand{\RNDisgustCrossRecall}{26.251}
+\newcommand{\RNDisgustCrossFOne}{21.146}
+\newcommand{\RNDisgustRecallLoss}{18.212}
+\newcommand{\RNDisgustFOneLoss}{26.940}
+\newcommand{\RNDisgustLargestFOneLoss}{63.188}
+
+% Angry
+\newcommand{\RNAngryCrossRecall}{46.335}
+\newcommand{\RNAngryCrossFOne}{35.735}
+\newcommand{\RNAngryRecallLoss}{11.932}
+\newcommand{\RNAngryFOneLoss}{25.227}
+
+% Dominant route-averaged transfer-induced confusion increases
+\newcommand{\RNNeutralSadShift}{10.800}
+\newcommand{\RNHappySadShift}{5.868}
+\newcommand{\RNSadAngryShift}{4.003}
+\newcommand{\RNSurpriseFearShift}{10.982}
+\newcommand{\RNFearSadShift}{6.192}
+\newcommand{\RNDisgustSadShift}{14.087}
+\newcommand{\RNAngryDisgustShift}{7.106}
+
+
+% ResNet-18 Step 4a-8C: calibration shift
+
+% Seed-level counts
+\newcommand{\RNCalSeedCells}{18}
+\newcommand{\RNCalNLLWorseSeeds}{15}
+\newcommand{\RNCalBrierWorseSeeds}{18}
+\newcommand{\RNCalBothProperWorseSeeds}{15}
+\newcommand{\RNCalProperDisagreementSeeds}{3}
+\newcommand{\RNCalECELowerSeeds}{6}
+\newcommand{\RNCalAECELowerSeeds}{6}
+
+% Route-level counts
+\newcommand{\RNCalRoutes}{6}
+\newcommand{\RNCalNLLWorseRoutes}{5}
+\newcommand{\RNCalBrierWorseRoutes}{6}
+\newcommand{\RNCalBothProperWorseRoutes}{5}
+\newcommand{\RNCalProperDisagreementRoutes}{1}
+\newcommand{\RNCalECELowerRoutes}{2}
+\newcommand{\RNCalAECELowerRoutes}{2}
+
+% AffectNet-7 -> RAF-DB
+\newcommand{\RNASevenRAFDeltaNLL}{+0.274578}
+\newcommand{\RNASevenRAFDeltaNLLSD}{0.032989}
+\newcommand{\RNASevenRAFDeltaBrier}{+0.279813}
+\newcommand{\RNASevenRAFDeltaBrierSD}{0.014485}
+\newcommand{\RNASevenRAFDeltaECE}{-0.041972}
+\newcommand{\RNASevenRAFDeltaECESD}{0.012746}
+\newcommand{\RNASevenRAFDeltaAECE}{-0.042502}
+\newcommand{\RNASevenRAFDeltaAECESD}{0.012132}
+
+% AffectNet-7 -> FER2013
+\newcommand{\RNASevenFERDeltaNLL}{-0.825039}
+\newcommand{\RNASevenFERDeltaNLLSD}{0.187619}
+\newcommand{\RNASevenFERDeltaBrier}{+0.136053}
+\newcommand{\RNASevenFERDeltaBrierSD}{0.012114}
+\newcommand{\RNASevenFERDeltaECE}{-0.082270}
+\newcommand{\RNASevenFERDeltaECESD}{0.008872}
+\newcommand{\RNASevenFERDeltaAECE}{-0.082107}
+\newcommand{\RNASevenFERDeltaAECESD}{0.008605}
+
+% AffectNet-7 -> ExpW
+\newcommand{\RNASevenExpWDeltaNLL}{+0.609291}
+\newcommand{\RNASevenExpWDeltaBrier}{+0.243995}
+\newcommand{\RNASevenExpWDeltaECE}{+0.065736}
+\newcommand{\RNASevenExpWDeltaAECE}{+0.067032}
+
+% RAF-DB -> AffectNet-7
+\newcommand{\RNRAFASevenDeltaNLL}{+3.307030}
+\newcommand{\RNRAFASevenDeltaBrier}{+0.547213}
+\newcommand{\RNRAFASevenDeltaECE}{+0.403446}
+\newcommand{\RNRAFASevenDeltaAECE}{+0.403593}
+
+% RAF-DB -> FER2013
+\newcommand{\RNRAFFERDeltaNLL}{+1.829665}
+\newcommand{\RNRAFFERDeltaBrier}{+0.369797}
+\newcommand{\RNRAFFERDeltaECE}{+0.173896}
+\newcommand{\RNRAFFERDeltaAECE}{+0.173796}
+
+% RAF-DB -> ExpW
+\newcommand{\RNRAFExpWDeltaNLL}{+2.354677}
+\newcommand{\RNRAFExpWDeltaBrier}{+0.440303}
+\newcommand{\RNRAFExpWDeltaECE}{+0.341101}
+\newcommand{\RNRAFExpWDeltaAECE}{+0.342169}
+
+% Source-level descriptive calibration shifts
+\newcommand{\RNASevenSourceDeltaNLL}{+0.019610}
+\newcommand{\RNASevenSourceDeltaBrier}{+0.219954}
+\newcommand{\RNASevenSourceDeltaECE}{-0.019502}
+\newcommand{\RNASevenSourceDeltaAECE}{-0.019192}
+
+\newcommand{\RNRAFSourceDeltaNLL}{+2.497124}
+\newcommand{\RNRAFSourceDeltaBrier}{+0.452438}
+\newcommand{\RNRAFSourceDeltaECE}{+0.306148}
+\newcommand{\RNRAFSourceDeltaAECE}{+0.306519}
+
+
+% ResNet-18 Step 4a-8D: selective risk
+
+% Seed-level counts
+\newcommand{\RNSelSeedCells}{18}
+\newcommand{\RNSelAURCWorseSeeds}{18}
+\newcommand{\RNSelEAURCWorseSeeds}{18}
+\newcommand{\RNSelRiskFiftyWorseSeeds}{18}
+\newcommand{\RNSelRiskEightyWorseSeeds}{18}
+\newcommand{\RNSelRiskNinetyWorseSeeds}{18}
+
+% Route-level counts
+\newcommand{\RNSelRoutes}{6}
+\newcommand{\RNSelAURCWorseRoutes}{6}
+\newcommand{\RNSelEAURCWorseRoutes}{6}
+\newcommand{\RNSelRiskFiftyWorseRoutes}{6}
+\newcommand{\RNSelRiskEightyWorseRoutes}{6}
+\newcommand{\RNSelRiskNinetyWorseRoutes}{6}
+
+% AffectNet-7 -> RAF-DB
+\newcommand{\RNASevenRAFDeltaAURC}{+0.146269}
+\newcommand{\RNASevenRAFDeltaAURCSD}{0.013874}
+\newcommand{\RNASevenRAFDeltaEAURC}{+0.083554}
+\newcommand{\RNASevenRAFDeltaEAURCSD}{0.009768}
+\newcommand{\RNASevenRAFDeltaRiskFifty}{+0.165363}
+\newcommand{\RNASevenRAFDeltaRiskEighty}{+0.242363}
+\newcommand{\RNASevenRAFDeltaRiskNinety}{+0.243181}
+
+% AffectNet-7 -> FER2013
+\newcommand{\RNASevenFERDeltaAURC}{+0.174462}
+\newcommand{\RNASevenFERDeltaAURCSD}{0.013657}
+\newcommand{\RNASevenFERDeltaEAURC}{+0.077255}
+\newcommand{\RNASevenFERDeltaEAURCSD}{0.006053}
+\newcommand{\RNASevenFERDeltaRiskFifty}{+0.227669}
+\newcommand{\RNASevenFERDeltaRiskEighty}{+0.215065}
+\newcommand{\RNASevenFERDeltaRiskNinety}{+0.204890}
+
+% AffectNet-7 -> ExpW
+\newcommand{\RNASevenExpWDeltaAURC}{+0.197687}
+\newcommand{\RNASevenExpWDeltaEAURC}{+0.090222}
+\newcommand{\RNASevenExpWDeltaRiskFifty}{+0.241091}
+\newcommand{\RNASevenExpWDeltaRiskEighty}{+0.232275}
+\newcommand{\RNASevenExpWDeltaRiskNinety}{+0.224314}
+
+% RAF-DB -> AffectNet-7
+\newcommand{\RNRAFASevenDeltaAURC}{+0.284167}
+\newcommand{\RNRAFASevenDeltaAURCSD}{0.006728}
+\newcommand{\RNRAFASevenDeltaEAURC}{+0.123969}
+\newcommand{\RNRAFASevenDeltaEAURCSD}{0.004623}
+\newcommand{\RNRAFASevenDeltaRiskFifty}{+0.306812}
+\newcommand{\RNRAFASevenDeltaRiskEighty}{+0.267382}
+\newcommand{\RNRAFASevenDeltaRiskNinety}{+0.250424}
+
+% RAF-DB -> FER2013
+\newcommand{\RNRAFFERDeltaAURC}{+0.203027}
+\newcommand{\RNRAFFERDeltaEAURC}{+0.098815}
+\newcommand{\RNRAFFERDeltaRiskFifty}{+0.241226}
+\newcommand{\RNRAFFERDeltaRiskEighty}{+0.232358}
+\newcommand{\RNRAFFERDeltaRiskNinety}{+0.217373}
+
+% RAF-DB -> ExpW
+\newcommand{\RNRAFExpWDeltaAURC}{+0.190518}
+\newcommand{\RNRAFExpWDeltaEAURC}{+0.083574}
+\newcommand{\RNRAFExpWDeltaRiskFifty}{+0.221733}
+\newcommand{\RNRAFExpWDeltaRiskEighty}{+0.226546}
+\newcommand{\RNRAFExpWDeltaRiskNinety}{+0.222888}
+
+% Source-level descriptive selective-risk shifts
+\newcommand{\RNASevenSourceDeltaAURC}{+0.172806}
+\newcommand{\RNASevenSourceDeltaEAURC}{+0.083677}
+\newcommand{\RNASevenSourceDeltaRiskFifty}{+0.211374}
+\newcommand{\RNASevenSourceDeltaRiskEighty}{+0.229901}
+\newcommand{\RNASevenSourceDeltaRiskNinety}{+0.224128}
+
+\newcommand{\RNRAFSourceDeltaAURC}{+0.225904}
+\newcommand{\RNRAFSourceDeltaEAURC}{+0.102120}
+\newcommand{\RNRAFSourceDeltaRiskFifty}{+0.256590}
+\newcommand{\RNRAFSourceDeltaRiskEighty}{+0.242095}
+\newcommand{\RNRAFSourceDeltaRiskNinety}{+0.230228}
+
+
+% Four-model distribution-shift characterization
+\newcommand{\StudyTransferAccLossMin}{9.750}
+\newcommand{\StudyTransferAccLossMax}{29.179}
+\newcommand{\StudyTransferMFLossMin}{5.014}
+\newcommand{\StudyTransferMFLossMax}{33.623}
+
+% Four-model calibration summary
+\newcommand{\StudyCalRoutes}{24}
+\newcommand{\StudyCalNLLWorseRoutes}{23}
+\newcommand{\StudyCalBrierWorseRoutes}{24}
+\newcommand{\StudyCalECELowerRoutes}{6}
+\newcommand{\StudyCalECELowerDespiteBothProperWorseRoutes}{5}
+
+% Four-model selective-risk summary
+\newcommand{\StudySelAURCWorseRoutes}{24}
+\newcommand{\StudySelEAURCWorseRoutes}{24}
+\newcommand{\StudySelRiskFiftyWorseRoutes}{24}
+\newcommand{\StudySelRiskEightyWorseRoutes}{24}
+\newcommand{\StudySelRiskNinetyWorseRoutes}{24}
+
+
+% V2 REVIEWER-ROBUSTNESS / CANONICAL COMPATIBILITY ADDITIONS
+% Added after frozen reviewer analyses.
+
+% Step-4A contemporary-system matrix
+% Canonical V2 name; numerically identical to legacy \CrossSeedCells.
+\providecommand{\StepFourASeedRows}{\CrossSeedCells}
+
+% Dataset-integrity canonical V2 aliases
+\providecommand{\IntegrityManifestRows}{\AuditRows}
+\providecommand{\IntegrityExactDuplicateGroups}{\ExactCrossDatasetGroups}
+\providecommand{\IntegrityPerceptualCandidates}{\NearDuplicatePairs}
+\providecommand{\IntegrityLeakageRiskCandidates}{\LeakageRiskPairs}
+\providecommand{\IntegrityLabelConflictCandidates}{\LabelConflictPairs}
+
+% Reviewer overlap-risk adjudication
+\providecommand{\LeakageHighConfidencePairs}{16}
+\providecommand{\LeakageBorderlinePairs}{210}
+
+% Maximum perturbation of the equal-domain qCV DeltaLL estimate
+% under high-confidence or all-candidate path exclusion.
+\providecommand{\LeakageMaxAbsDeltaLLChange}{0.00001728}
+
+% Maximum perturbation as a percentage of the smallest original
+% equal-domain qCV effect magnitude.
+\providecommand{\LeakageMaxRelativeEffectPct}{0.62}
+
+% V2 qCV MEASUREMENT / PREDICTIVE-UTILITY ADDITIONS
+% Canonical values from frozen Evidence Package V2.
+
+% Stage-1 measurement repeatability
+\providecommand{\QCVStageOneRhoMin}{0.837}
+\providecommand{\QCVStageOneRhoMax}{0.943}
+\providecommand{\QCVNonCeilingRhoMin}{0.775}
+\providecommand{\QCVNonCeilingRhoMax}{0.892}
+
+% Stage-2C target-cell direction counts
+\providecommand{\QCVStageTwoCells}{15}
+\providecommand{\QCVStageTwoNegativeAllCells}{12}
+\providecommand{\QCVStageTwoNegativeLowCells}{12}
+
+% Stage-2D configuration-level primary inference
+\providecommand{\QCVAllConfigCIsBelowZero}{5}
+\providecommand{\QCVLowConfigCIsBelowZero}{5}
+
+\providecommand{\QCVAllPooledDeltaLL}{-0.003638}
+\providecommand{\QCVAllCILow}{-0.004979}
+\providecommand{\QCVAllCIHigh}{-0.002298}
+\providecommand{\QCVAllITwoPct}{90.0}
+
+\providecommand{\QCVLowPooledDeltaLL}{-0.009469}
+\providecommand{\QCVLowCILow}{-0.013051}
+\providecommand{\QCVLowCIHigh}{-0.005887}
+\providecommand{\QCVLowITwoPct}{85.3}
+
+% Primary random-effects prediction intervals
+\providecommand{\QCVAllPILow}{-0.007233}
+\providecommand{\QCVAllPIHigh}{-0.000044}
+\providecommand{\QCVLowPILow}{-0.018852}
+\providecommand{\QCVLowPIHigh}{-0.000086}
+
+% Matched global-invariance control
+\providecommand{\QGIAllPooledDeltaLL}{-0.003359}
+\providecommand{\QGIAllCILow}{-0.004682}
+\providecommand{\QGIAllCIHigh}{-0.002036}
+\providecommand{\QGIAllNegativeConfigs}{5}
+
+\providecommand{\QGILowPooledDeltaLL}{-0.008800}
+\providecommand{\QGILowCILow}{-0.012546}
+\providecommand{\QGILowCIHigh}{-0.005054}
+\providecommand{\QGILowNegativeConfigs}{5}
+
+% Reviewer P1: nonlinear-margin sensitivity
+\providecommand{\NonlinearAllCIsBelowZero}{5}
+\providecommand{\NonlinearAllEffectMin}{-0.006718}
+\providecommand{\NonlinearAllEffectMax}{-0.003090}
+
+\providecommand{\NonlinearLowCIsBelowZero}{5}
+\providecommand{\NonlinearLowEffectMin}{-0.016425}
+\providecommand{\NonlinearLowEffectMax}{-0.007458}
+
+% Reviewer P2: descriptive practical-effect context
+\providecommand{\EffectAllRelativeLLMinPct}{0.75}
+\providecommand{\EffectAllRelativeLLMaxPct}{1.31}
+\providecommand{\EffectLowRelativeLLMinPct}{1.10}
+\providecommand{\EffectLowRelativeLLMaxPct}{2.14}
+
+\providecommand{\EffectAllTopTwentyFiveExtraMin}{1.25}
+\providecommand{\EffectAllTopTwentyFiveExtraMax}{4.69}
+\providecommand{\EffectLowTopTwentyFiveExtraMin}{5.54}
+\providecommand{\EffectLowTopTwentyFiveExtraMax}{11.92}
+
+% V2 COMPOSITION / ACTIONABILITY / MANIPULATION ADDITIONS
+% Frozen Evidence Package V2 + reviewer robustness analyses.
+
+% Composition
+\providecommand{\CompositionAdmissibleEdges}{257}
+\providecommand{\CompositionTotalEdges}{315}
+\providecommand{\CompositionMarginalAdmissibilityPct}{81.6}
+\providecommand{\CompositionCompleteCells}{0}
+
+% Partial-composition graph analysis
+\providecommand{\CompositionMaxClique}{6}
+\providecommand{\CompositionCliqueSixCells}{3}
+\providecommand{\CompositionCliqueFiveCells}{8}
+\providecommand{\CompositionCliqueFourCells}{4}
+
+% Concentrated failed pair relations across 15 target cells
+\providecommand{\CompositionNeutralFearFailures}{7}
+\providecommand{\CompositionDisgustAngryFailures}{7}
+\providecommand{\CompositionSurpriseFearFailures}{6}
+
+% Descriptive iid-edge heuristic -- NOT a formal null model
+\providecommand{\CompositionIIDExpectedCompleteCells}{0.209}
+\providecommand{\CompositionIIDPZero}{0.810}
+
+% G6 prospective practical thresholds
+\providecommand{\GSixMacroFOneThresholdPP}{0.998173}
+\providecommand{\GSixBAccThresholdPP}{0.896152}
+
+% G7 primary B2 - max(B0,B1) random-effects results
+\providecommand{\GSevenMacroFOnePooledPP}{-0.0389}
+\providecommand{\GSevenMacroFOneCILowPP}{-0.0983}
+\providecommand{\GSevenMacroFOneCIHighPP}{0.0204}
+\providecommand{\GSevenMacroFOnePositiveConfigs}{1}
+
+\providecommand{\GSevenBAccPooledPP}{-0.0584}
+\providecommand{\GSevenBAccCILowPP}{-0.1398}
+\providecommand{\GSevenBAccCIHighPP}{0.0231}
+\providecommand{\GSevenBAccPositiveConfigs}{0}
+
+% Reviewer P5: B1/B2 decomposition -- Macro-F1
+\providecommand{\DecompMacroFOneBOneMinusBZeroMeanPP}{-0.0305}
+\providecommand{\DecompMacroFOneBOneMinusBZeroPositiveConfigs}{2}
+
+\providecommand{\DecompMacroFOneBTwoMinusBZeroMeanPP}{0.0118}
+\providecommand{\DecompMacroFOneBTwoMinusBZeroPositiveConfigs}{3}
+
+\providecommand{\DecompMacroFOneBTwoMinusBOneMeanPP}{0.0424}
+\providecommand{\DecompMacroFOneBTwoMinusBOnePositiveConfigs}{4}
+
+\providecommand{\DecompMacroFOneBTwoMinusBestMeanPP}{-0.0358}
+\providecommand{\DecompMacroFOneBTwoMinusBestPositiveConfigs}{1}
+
+% Reviewer P5: B1/B2 decomposition -- Balanced Accuracy
+\providecommand{\DecompBAccBOneMinusBZeroMeanPP}{-0.0518}
+\providecommand{\DecompBAccBOneMinusBZeroPositiveConfigs}{2}
+
+\providecommand{\DecompBAccBTwoMinusBZeroMeanPP}{-0.0185}
+\providecommand{\DecompBAccBTwoMinusBZeroPositiveConfigs}{3}
+
+\providecommand{\DecompBAccBTwoMinusBOneMeanPP}{0.0333}
+\providecommand{\DecompBAccBTwoMinusBOnePositiveConfigs}{4}
+
+\providecommand{\DecompBAccBTwoMinusBestMeanPP}{-0.0583}
+\providecommand{\DecompBAccBTwoMinusBestPositiveConfigs}{0}
+
+% BTCL prospective mechanism threshold
+\providecommand{\BTCLMechanismThreshold}{0.000458}
+
+% SRBF V2 aliases / canonical display values
+\providecommand{\SRBFCommonBoundaryEffect}{0.712}
+\providecommand{\SRBFResidualIdentityEffect}{0.030}
+\providecommand{\SRBFHeldoutMacroFOnePP}{0.498}
+\providecommand{\SRBFHeldoutMacroFOneThresholdPP}{0.500}
+
+% T0 manipulation-fidelity gate
+\providecommand{\TZeroPassingConfigs}{0}
+\providecommand{\TZeroTotalConfigs}{5}
+\providecommand{\TZeroMinimumMeanDrop}{0.15}
+
+% Geometry closure
+\providecommand{\GeometryLabel}{GLOBAL\_GEOMETRY\_AMBIGUOUS}
+% Overlap-screen criterion decomposition
+\providecommand{\LeakageHashTriggeredPairs}{6}
+\providecommand{\LeakageEmbeddingTriggeredPairs}{10}
+\providecommand{\LeakageStrictScreenPairs}{\LeakageHighConfidencePairs}
+% R2.1 ADDITIONS (2026-12-10). Source: project handover 01_Start_Here.md
+% "Evidence populations" (160 cells = 40 same-domain + 120 OOD, five seeds)
+% and 07_Verified_Number_Ledger.md (R03 closure table). Values transcribed,
+% not recomputed; verify against server CSVs before submission.
+\providecommand{\StudyFiveSeedCells}{160}
+\providecommand{\StudyFiveSeedMatchedCells}{40}
+\providecommand{\StudyFiveSeedCrossCells}{120}
+\providecommand{\RThreeAllPooledDeltaLL}{-0.003641}
+\providecommand{\RThreeAllCILow}{-0.004981}
+\providecommand{\RThreeAllCIHigh}{-0.002301}
+\providecommand{\RThreeAllPILow}{-0.007235}
+\providecommand{\RThreeAllPIHigh}{-0.000047}
+\providecommand{\RThreeAllITwoPct}{89.98}
+\providecommand{\RThreeLowPooledDeltaLL}{-0.009482}
+\providecommand{\RThreeLowCILow}{-0.013064}
+\providecommand{\RThreeLowCIHigh}{-0.005899}
+\providecommand{\RThreeLowPILow}{-0.018875}
+\providecommand{\RThreeLowPIHigh}{-0.000088}
+\providecommand{\RThreeLowITwoPct}{85.37}
+\providecommand{\RThreeEqualSHALowPILow}{-0.019120}
+\providecommand{\RThreeEqualSHALowPIHigh}{+0.004368}
+
+% D1 FIVE-SEED PAIR-ERROR REPLICATION (2026-12-10). Source: server output
+% FIVE_SEED_EXTENSION_V1/D1_FIVE_SEED_PAIR_ERROR_V1/SEED_SUMMARY_D1_V1.csv and
+% D1_full.log (script SHA256 14f9f4b8...eb76). REML/HK pooled values per seed;
+% values transcribed from terminal output at displayed precision.
+\providecommand{\DOneNewSeedsPassAll}{4}
+\providecommand{\DOneNewSeedsPassLow}{4}
+\providecommand{\DOneCellsNegAll}{63}
+\providecommand{\DOneCellsNegNewAll}{51}
+\providecommand{\DOneExpWNeg}{25}
+\providecommand{\DOneNonExpWNeg}{38}
+\providecommand{\DOneExpWShareMin}{87}
+\providecommand{\DOneExpWShareMax}{95}
+\providecommand{\DOneSeedFtwoAllMu}{-0.003642}
+\providecommand{\DOneSeedFtwoAllLo}{-0.004982}
+\providecommand{\DOneSeedFtwoAllHi}{-0.002302}

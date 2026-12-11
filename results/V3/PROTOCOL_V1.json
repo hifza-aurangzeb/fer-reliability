@@ -1,0 +1,226 @@
+{
+  "specs": {
+    "M0": [],
+    "MCV": [
+      "qcv"
+    ],
+    "MENS": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition"
+    ],
+    "MENS_CV": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition",
+      "qcv"
+    ],
+    "MCV_without_blur": [
+      "without_blur"
+    ],
+    "MENS_CV_without_blur": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition",
+      "without_blur"
+    ],
+    "MCV_without_noise": [
+      "without_noise"
+    ],
+    "MENS_CV_without_noise": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition",
+      "without_noise"
+    ],
+    "MCV_without_brightness": [
+      "without_brightness"
+    ],
+    "MENS_CV_without_brightness": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition",
+      "without_brightness"
+    ],
+    "MCV_without_jpeg": [
+      "without_jpeg"
+    ],
+    "MENS_CV_without_jpeg": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition",
+      "without_jpeg"
+    ],
+    "MCV_without_occlusion": [
+      "without_occlusion"
+    ],
+    "MENS_CV_without_occlusion": [
+      "ensemble_entropy",
+      "member_entropy_mean",
+      "ensemble_mi",
+      "variation_ratio",
+      "pair_margin_sd",
+      "pair_opposition",
+      "without_occlusion"
+    ]
+  },
+  "contrasts": [
+    [
+      "MCV",
+      "M0"
+    ],
+    [
+      "MENS",
+      "M0"
+    ],
+    [
+      "MENS_CV",
+      "MENS"
+    ],
+    [
+      "MENS_CV",
+      "MCV"
+    ],
+    [
+      "MCV_without_blur",
+      "M0"
+    ],
+    [
+      "MENS_CV_without_blur",
+      "MENS"
+    ],
+    [
+      "MCV_without_blur",
+      "MCV"
+    ],
+    [
+      "MENS_CV_without_blur",
+      "MENS_CV"
+    ],
+    [
+      "MCV_without_noise",
+      "M0"
+    ],
+    [
+      "MENS_CV_without_noise",
+      "MENS"
+    ],
+    [
+      "MCV_without_noise",
+      "MCV"
+    ],
+    [
+      "MENS_CV_without_noise",
+      "MENS_CV"
+    ],
+    [
+      "MCV_without_brightness",
+      "M0"
+    ],
+    [
+      "MENS_CV_without_brightness",
+      "MENS"
+    ],
+    [
+      "MCV_without_brightness",
+      "MCV"
+    ],
+    [
+      "MENS_CV_without_brightness",
+      "MENS_CV"
+    ],
+    [
+      "MCV_without_jpeg",
+      "M0"
+    ],
+    [
+      "MENS_CV_without_jpeg",
+      "MENS"
+    ],
+    [
+      "MCV_without_jpeg",
+      "MCV"
+    ],
+    [
+      "MENS_CV_without_jpeg",
+      "MENS_CV"
+    ],
+    [
+      "MCV_without_occlusion",
+      "M0"
+    ],
+    [
+      "MENS_CV_without_occlusion",
+      "MENS"
+    ],
+    [
+      "MCV_without_occlusion",
+      "MCV"
+    ],
+    [
+      "MENS_CV_without_occlusion",
+      "MENS_CV"
+    ]
+  ],
+  "baseline": [
+    "absolute_pair_margin",
+    "msp",
+    "entropy",
+    "top2_margin",
+    "pair_id"
+  ],
+  "C": 1.0,
+  "max_iter": 5000,
+  "reference_seed": 42,
+  "ensemble_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "folds": 5,
+  "endpoint": "reference pair_error",
+  "low25": "unchanged",
+  "primary_contrast": [
+    "MENS_CV",
+    "MENS"
+  ],
+  "primary_endpoint": "ALL; LOW25 secondary",
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261208,
+  "bootstrap_cluster": "SHA256",
+  "interval": "pointwise percentile conditional on fitted OOF models",
+  "reconstruction_mean_probability_tolerance": 0.0001,
+  "reconstruction_endpoint_LL_tolerance": 0.0001,
+  "reconstruction_contrast_LL_tolerance": 0.0001,
+  "reconstruction_max_probability": "reported, not a gate",
+  "amendment": "V1/V2 stopped before new fits. V3 compares matched refits only; frozen saved predictions are separate historical anchors. All 15 reconstruction audits are retained before adjudication. Endpoint tolerance 0.0001 nats is an absolute numerical comparability budget, not an efficacy threshold.",
+  "metric_epsilon": 1e-12,
+  "fit_loss_epsilon": 1e-15,
+  "ece_bins": 15,
+  "family_weights": "equal among retained families",
+  "script_sha256": "13013429dfef5151ffad7141b7c44f3e200583ff55f38e68e39bab9b36dcc665",
+  "python": "3.9.25",
+  "sklearn": "1.2.2",
+  "numpy": "1.23.5",
+  "pandas": "1.5.3"
+}

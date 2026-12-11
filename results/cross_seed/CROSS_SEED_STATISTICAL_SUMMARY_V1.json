@@ -1,0 +1,45 @@
+{
+  "status": "ALL150_CROSS_SEED_COMPARISONS_VERIFIED",
+  "cells": 15,
+  "seed_pair_comparisons": 150,
+  "seed_level_cells": 75,
+  "bootstrap_replicates_per_cell": 1000,
+  "bootstrap_seed": 20261206,
+  "equal_cell_mean_spearman": 0.6216172519170998,
+  "equal_cell_mean_non_ceiling_spearman": 0.3113916097784383,
+  "equal_cell_mean_mad": 0.09844501585463467,
+  "minimum_cell_mean_spearman": 0.46629873694535207,
+  "maximum_cell_mean_spearman": 0.8495912508078354,
+  "artifacts": [
+    {
+      "path": "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/QCV_CROSS_SEED_STATISTICS_V1/ANALYSIS_PROTOCOL_V1.json",
+      "sha256": "30cbed744e610ee1eeb5841d795f5a598899ebba18983b3458325c749403c34f",
+      "size_bytes": 1029
+    },
+    {
+      "path": "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/QCV_CROSS_SEED_STATISTICS_V1/BOOTSTRAP_REPLICATES_V1.npz",
+      "sha256": "0474e67980d239b1c02ee4de347a5e61d8a6c584599ccbfc040835ab88ffccee",
+      "size_bytes": 3282443
+    },
+    {
+      "path": "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/QCV_CROSS_SEED_STATISTICS_V1/QCV150_SEED_PAIR_STATISTICS_V1.csv",
+      "sha256": "20ca0d682869b7918ff8faa2dee6b5ee5783927bbe5e60855de981cb6a5d2178",
+      "size_bytes": 55000
+    },
+    {
+      "path": "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/QCV_CROSS_SEED_STATISTICS_V1/QCV15_CELL_STATISTICS_V1.csv",
+      "sha256": "65f5d3772c2af48bf01cb5b91089bc0ddd8ce458d68de01dfaf6f4fd4a507e72",
+      "size_bytes": 13371
+    },
+    {
+      "path": "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/QCV_CROSS_SEED_STATISTICS_V1/QCV5_CONFIG_STATISTICS_V1.csv",
+      "sha256": "8a26372d36d5a09379e68751fa4b4af09c2f0fd7f3a3d56c43f00301b4baed31",
+      "size_bytes": 676
+    },
+    {
+      "path": "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/QCV_CROSS_SEED_STATISTICS_V1/QCV75_SEED_LEVEL_STATISTICS_V1.csv",
+      "sha256": "bc97ca7caa379becc95d8e7b85d89e40dcd70e13e6910712cbefc372be014041",
+      "size_bytes": 5177
+    }
+  ]
+}

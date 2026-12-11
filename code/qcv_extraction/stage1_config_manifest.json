@@ -1,0 +1,79 @@
+{
+  "configurations": {
+    "D3FER_AffectNet": {
+      "checkpoint": "${HOME}/D3FER_REPRO_2026/results/affectnet7_clean_seed42/Dataset-AffectNet7-nosie-0.0_Epoch-1_K-8096_warmup-10_lr-0.0005_theta-0.5_gamma-0.1_Batchsize-128_m-0.999_acc-65.19.pth",
+      "env_candidates": [
+        "d3fer_repro2026"
+      ],
+      "extractor": "extract_d3fer_interventions.py",
+      "model_dir": "D3FER",
+      "primary": true,
+      "provenance": "locked_affectnet7_best_key_seed42",
+      "source_metadata": "${HOME}/FER_2026_ANALYSIS/day5_architecture_validation/interventions/D3FER/train_affectnet7/gaussian_noise_s2/run_metadata.json",
+      "train_domain": "affectnet7"
+    },
+    "D3FER_RAF_SENSITIVITY": {
+      "checkpoint": "${HOME}/D3FER_REPRO_2026/results/raf_strict_seed42/Dataset-rafdb-noise-0_Epoch-71_K-1024_theta-0.4_gamma-0.1_warmup-10_lr-0.0005_Batchsize-128_m-0.999_acc-89.83.pth",
+      "env_candidates": [
+        "d3fer_repro2026"
+      ],
+      "extractor": "extract_d3fer_interventions.py",
+      "model_dir": "D3FER",
+      "primary": false,
+      "provenance": "native_test_selected_SENSITIVITY_ONLY",
+      "source_metadata": "${HOME}/FER_2026_ANALYSIS/day5_architecture_validation/interventions/D3FER/train_rafdb/gaussian_noise_s2/run_metadata.json",
+      "train_domain": "rafdb"
+    },
+    "FERMam_AffectNet": {
+      "checkpoint": "${HOME}/FERMam_REPRO_2026/results/affectnet7_locked_seed42/best_model.pth",
+      "env_candidates": [
+        "fermam",
+        "fermam_repro2026"
+      ],
+      "extractor": "extract_fermam_interventions.py",
+      "model_dir": "FERMam",
+      "primary": true,
+      "provenance": "locked_affectnet7_best_model_seed42",
+      "source_metadata": "${HOME}/FER_2026_ANALYSIS/day5_architecture_validation/interventions/FERMam/train_affectnet7/gaussian_noise_s2/run_metadata.json",
+      "train_domain": "affectnet7"
+    },
+    "FERMam_RAF": {
+      "checkpoint": "${HOME}/FERMam_REPRO_2026/results/rafdb_strict_fixed260_seed42/checkpoints/final_epoch260.pth",
+      "env_candidates": [
+        "fermam",
+        "fermam_repro2026"
+      ],
+      "extractor": "extract_fermam_interventions.py",
+      "model_dir": "FERMam",
+      "primary": true,
+      "provenance": "strict_fixed260_seed42",
+      "source_metadata": "${HOME}/FER_2026_ANALYSIS/day5_architecture_validation/interventions/FERMam/train_rafdb/gaussian_noise_s2/run_metadata.json",
+      "train_domain": "rafdb"
+    },
+    "POSTERPP_AffectNet": {
+      "checkpoint": "${HOME}/POSTER_V2/results/posterv2_affectnet7_locked_ir50fix_seed42/checkpoints/best_accuracy.pth",
+      "env_candidates": [
+        "posterv2"
+      ],
+      "extractor": "extract_posterv2_interventions.py",
+      "model_dir": "POSTERv2",
+      "primary": true,
+      "provenance": "locked_affectnet7_best_accuracy_seed42",
+      "source_metadata": "${HOME}/FER_2026_ANALYSIS/day5_architecture_validation/interventions/POSTERv2/train_affectnet7/gaussian_noise_s2/run_metadata.json",
+      "train_domain": "affectnet7"
+    },
+    "POSTERPP_RAF": {
+      "checkpoint": "${HOME}/POSTER_V2/results/posterv2_rafdb_strict_fixed200_seed42/checkpoints/final_epoch200.pth",
+      "env_candidates": [
+        "posterv2"
+      ],
+      "extractor": "extract_posterv2_interventions.py",
+      "model_dir": "POSTERv2",
+      "primary": true,
+      "provenance": "strict_fixed200_seed42",
+      "source_metadata": "${HOME}/FER_2026_ANALYSIS/day5_architecture_validation/interventions/POSTERv2/train_rafdb/gaussian_noise_s2/run_metadata.json",
+      "train_domain": "rafdb"
+    }
+  },
+  "stage": "Stage-1 CV repeated-view extraction"
+}

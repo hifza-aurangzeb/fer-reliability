@@ -1,0 +1,16 @@
+model,target,condition,draw,same_paths_labels,max_abs_logit_diff,exact_equal,preservation_agreement,PASS
+D3FER,rafdb,gaussian_blur_s2,deterministic,True,0.0,True,1.0,True
+D3FER,rafdb,brightness_s2,deterministic,True,0.0,True,1.0,True
+D3FER,rafdb,jpeg_s2,deterministic,True,0.0,True,1.0,True
+D3FER,rafdb,gaussian_noise_s2,draw_00,True,0.0,True,1.0,True
+D3FER,rafdb,random_occlusion_s2,draw_00,True,0.0,True,1.0,True
+FERMam,rafdb,gaussian_blur_s2,deterministic,True,0.0,True,1.0,True
+FERMam,rafdb,brightness_s2,deterministic,True,0.0,True,1.0,True
+FERMam,rafdb,jpeg_s2,deterministic,True,0.0,True,1.0,True
+FERMam,rafdb,gaussian_noise_s2,draw_00,True,0.0,True,1.0,True
+FERMam,rafdb,random_occlusion_s2,draw_00,True,0.0,True,1.0,True
+POSTERv2,rafdb,gaussian_blur_s2,deterministic,True,0.0,True,1.0,True
+POSTERv2,rafdb,brightness_s2,deterministic,True,0.0,True,1.0,True
+POSTERv2,rafdb,jpeg_s2,deterministic,True,0.0,True,1.0,True
+POSTERv2,rafdb,gaussian_noise_s2,draw_00,True,0.0,True,1.0,True
+POSTERv2,rafdb,random_occlusion_s2,draw_00,True,0.0,True,1.0,True

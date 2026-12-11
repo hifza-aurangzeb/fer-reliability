@@ -1,0 +1,23 @@
+{
+  "experiment": "D1 five-seed replication of MCV vs M0",
+  "decision_rule": "(fixed before any new-seed result is seen):\n  For each new seed s in {43,44,45,46} and endpoint ALL:\n    PASS_s if  >=4/5 configurations have negative point estimate\n          and  the equal-configuration mean has a 95% bootstrap CI upper bound < 0.\n  D1 REPLICATES if PASS_s holds for >=3 of the 4 new seeds.\n  LOW25 is evaluated with the same rule as a secondary endpoint.\n  Cell-level counts, REML/HK pooling and seed-to-seed spread are descriptive.",
+  "rules": {
+    "absolute_pair_margin": "abs_logit_margin",
+    "entropy": "entropy_nats",
+    "low25": "cell_rank_floor",
+    "msp": "max_softmax",
+    "top2_margin": "prob_top1_minus_top2"
+  },
+  "folds": "R03 SHA256-grouped folds reused for every seed",
+  "endpoint": "per-seed clean pair error on label-grounded pairs",
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261210,
+  "cluster": "SHA256",
+  "config_estimand": "equal-target mean of record-weighted cell means",
+  "script_sha256": "14f9f4b8e623fcb1c6917be34b9f8368158f878677ad24f0a2d4fa426847eb76",
+  "python": "3.9.25",
+  "sklearn": "1.2.2",
+  "numpy": "1.23.5",
+  "scipy": "1.10.1",
+  "pandas": "1.5.3"
+}

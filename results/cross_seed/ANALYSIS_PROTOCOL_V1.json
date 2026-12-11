@@ -1,0 +1,66 @@
+{
+  "status": "ANALYSIS_PROTOCOL_FIXED",
+  "primary_metric": "spearman",
+  "non_ceiling_rule": "at least one qCV below one",
+  "ceiling_atol": 1e-08,
+  "ceiling_rtol": 0.0,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seed_pairs": [
+    [
+      42,
+      43
+    ],
+    [
+      42,
+      44
+    ],
+    [
+      42,
+      45
+    ],
+    [
+      42,
+      46
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      43,
+      45
+    ],
+    [
+      43,
+      46
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      44,
+      46
+    ],
+    [
+      45,
+      46
+    ]
+  ],
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20261206,
+  "bootstrap_cluster": "image_path",
+  "shared_weights_within_cell": true,
+  "rank_recalculated_per_replicate": true,
+  "confidence_level": 0.95,
+  "interval_method": "percentile",
+  "target_labels_used": false,
+  "input_manifest_sha256": "f58fddfe971b419496671381df3fb99fd1c9d4786e0bec6d3c71325452eba060",
+  "script_sha256": "f6766bac6f19de92d2c7364f93076c198cf092abfdae7cf2c1192e65896e3ab0"
+}

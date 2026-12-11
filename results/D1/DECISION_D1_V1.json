@@ -1,0 +1,17 @@
+{
+  "ALL": {
+    "new_seeds_passing": 4,
+    "of": 4,
+    "REPLICATES": true
+  },
+  "LOW25": {
+    "new_seeds_passing": 4,
+    "of": 4,
+    "REPLICATES": true
+  },
+  "seed42_reml_vs_R03_record": {
+    "reml_mu": -0.003642143533011792,
+    "R03_recorded_mu": -0.003641,
+    "note": "descriptive check of pooling implementation; not a gate"
+  }
+}

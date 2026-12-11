@@ -1,0 +1,16 @@
+{
+  "ALL": {
+    "pass_by_severity": {
+      "1": true,
+      "3": true
+    },
+    "ROBUST": true
+  },
+  "LOW25": {
+    "pass_by_severity": {
+      "1": true,
+      "3": true
+    },
+    "ROBUST": true
+  }
+}

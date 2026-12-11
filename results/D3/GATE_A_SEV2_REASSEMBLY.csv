@@ -1,0 +1,16 @@
+cell,max_abs_diff_vs_frozen_qcv,PASS
+D3FER_AffectNet__rafdb,0.0,True
+D3FER_AffectNet__fer2013,0.0,True
+D3FER_AffectNet__expw,0.0,True
+FERMam_AffectNet__rafdb,0.0,True
+FERMam_AffectNet__fer2013,0.0,True
+FERMam_AffectNet__expw,0.0,True
+FERMam_RAF__fer2013,0.0,True
+FERMam_RAF__expw,0.0,True
+FERMam_RAF__affectnet7,0.0,True
+POSTERPP_AffectNet__rafdb,0.0,True
+POSTERPP_AffectNet__fer2013,0.0,True
+POSTERPP_AffectNet__expw,0.0,True
+POSTERPP_RAF__fer2013,0.0,True
+POSTERPP_RAF__expw,0.0,True
+POSTERPP_RAF__affectnet7,0.0,True
