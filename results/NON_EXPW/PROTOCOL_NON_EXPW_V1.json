@@ -1,0 +1,18 @@
+{
+  "status": "POST HOC sensitivity analysis",
+  "excluded_target": "expw",
+  "targets_kept": [
+    "affectnet7",
+    "fer2013",
+    "rafdb"
+  ],
+  "rule": ", fixed here before results were seen (same form as D1/D3), applied per seed/severity and\nendpoint to the ExpW-excluded population: SUPPORTED if >= 4/5 configurations are negative AND the\nequal-configuration bootstrap 95% interval lies below zero. Otherwise NOT SUPPORTED. Either outcome is\nreported in the paper.",
+  "gate_max_abs_diff": 1.2836953722228372e-16,
+  "script_sha256": "eb342abf2322d80737f90aa03192fd1ab7722dfbc7610e6d7ddc3d62d657a164",
+  "inputs": {
+    "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/D1_FIVE_SEED_PAIR_ERROR_V1/CELL_RESULTS_D1_V1.csv": "36917b44e1b2d23effdbd62cab18bd990ee34ee70bc047f4624c0444f13ead5c",
+    "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/FIVE_SEED_EXTENSION_V1/D1_FIVE_SEED_PAIR_ERROR_V1/BOOTSTRAP_D1_V1.npz": "efd144f4608e97fa174ebb7bdfb0472b5306b81ed3621984b7170b75711d0f90",
+    "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/D3_SEVERITY_V1/ANALYSIS_V1/CELL_RESULTS_D3_V1.csv": "dd9f1977a38493dcd0d4ee8106bb253e96ec1655cd36b325369d4685f3f357d9",
+    "${HOME}/FER_2026_ANALYSIS/PAPER_A_DERIVED_WORKSPACE/D3_SEVERITY_V1/ANALYSIS_V1/BOOTSTRAP_D3_V1.npz": "3259068856bcaf98979bfae6984f63c4ea957653f9551b65b3eb630c02833d3d"
+  }
+}
