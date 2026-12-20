@@ -1,0 +1,13 @@
+{
+  "rule": "locked Stage-2E: BSS>0 and slope in [0.5,1.5]; cell composes at 21/21",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true
+  },
+  "tta_sha256": "37bd2d687a4cf9d24b8845e2381cbc45991ccbcaaf48f8234691f72c750a6cd5",
+  "script_sha256": "7b0856040463344b6cacb88630bcfc818f943542904cea778790bd3c4ec60741",
+  "python": "3.9.25",
+  "numpy": "1.23.5",
+  "sklearn": "1.2.2"
+}

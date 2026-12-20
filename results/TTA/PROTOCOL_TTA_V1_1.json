@@ -1,0 +1,18 @@
+{
+  "question": "qCV beyond continuous TTA statistics on the same 35 views",
+  "rule": ", fixed before results were seen (same form as D1/D3), ALL endpoint primary, LOW25 secondary:\nqCV ADDS BEYOND TTA if >= 4/5 configurations have a negative primary contrast AND the equal-configuration\nbootstrap 95% interval lies below zero. Otherwise: qCV's incremental information is not separable from\ncontinuous TTA statistics on the same views. Either outcome is reported in the paper.",
+  "tta_features": [
+    "tta_margin_mean",
+    "tta_margin_sd",
+    "tta_entropy"
+  ],
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 20261216,
+  "d1_sha256": "14f9f4b8e623fcb1c6917be34b9f8368158f878677ad24f0a2d4fa426847eb76",
+  "script_sha256": "37bd2d687a4cf9d24b8845e2381cbc45991ccbcaaf48f8234691f72c750a6cd5",
+  "python": "3.9.25",
+  "numpy": "1.23.5",
+  "pandas": "1.5.3",
+  "scipy": "1.10.1",
+  "sklearn": "1.2.2"
+}

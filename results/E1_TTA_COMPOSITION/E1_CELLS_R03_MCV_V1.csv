@@ -1,0 +1,16 @@
+model,config,target,admissible,complete,clique
+R03_MCV,D3FER_AffectNet,expw,17,False,4
+R03_MCV,D3FER_AffectNet,fer2013,15,False,4
+R03_MCV,D3FER_AffectNet,rafdb,16,False,4
+R03_MCV,FERMam_AffectNet,expw,18,False,6
+R03_MCV,FERMam_AffectNet,fer2013,17,False,5
+R03_MCV,FERMam_AffectNet,rafdb,20,False,6
+R03_MCV,FERMam_RAF,affectnet7,17,False,5
+R03_MCV,FERMam_RAF,expw,17,False,5
+R03_MCV,FERMam_RAF,fer2013,15,False,5
+R03_MCV,POSTERPP_AffectNet,expw,17,False,5
+R03_MCV,POSTERPP_AffectNet,fer2013,18,False,5
+R03_MCV,POSTERPP_AffectNet,rafdb,17,False,4
+R03_MCV,POSTERPP_RAF,affectnet7,18,False,5
+R03_MCV,POSTERPP_RAF,expw,18,False,6
+R03_MCV,POSTERPP_RAF,fer2013,17,False,5

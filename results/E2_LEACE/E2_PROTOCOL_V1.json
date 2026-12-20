@@ -1,0 +1,12 @@
+{
+  "rule": "per-configuration mean within-class domain bAcc drop >= T0_DROP",
+  "T0_DROP": 0.15,
+  "eraser": "class-conditional LEACE, binary domain concept, rank 1, fit folds only",
+  "gate_pre_max_abs_diff": 1.1102230246251565e-16,
+  "t0_sha256": "9633c474c5f3ad7f951824ed45c1f812aa3f0963f22b7baa879d2fef68c51681",
+  "script_sha256": "521a0df438572d15edb3b55d62b838e5dd094327b36001f6525bd2a2bdb4fccd",
+  "python": "3.9.25",
+  "numpy": "1.23.5",
+  "sklearn": "1.2.2",
+  "max_fit_mean_gap_after": 2.5654574115185902e-05
+}

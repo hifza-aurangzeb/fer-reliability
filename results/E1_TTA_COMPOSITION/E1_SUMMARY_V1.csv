@@ -1,0 +1,6 @@
+model,admissible_units,complete_cells,cells_clique_ge6,BSS_positive_units,slope_in_range_units
+R02_MCV_frozen,257,0,3,299,257
+R03_MCV_saved,257,0,3,299,257
+R03_MCV,257,0,3,299,257
+R03_MTTA,244,0,1,301,244
+R03_MTTA_CV,250,0,1,300,250
